@@ -1,0 +1,14 @@
+# Cline Rules
+
+## Workspace confinement
+
+- NEVER run any shell command, script, or process outside of the current
+  workspace folder (the workspace root and its subdirectories).
+- Always use absolute paths that point inside the workspace, or `cd` into the
+  workspace root before running a command.
+- Do not read from, write to, or execute anything located outside the workspace
+  folder. This includes commands that traverse the filesystem (`cd ..`, absolute
+  paths outside the workspace, references to files in parent/sibling
+  directories, home directory, `/tmp`, etc.).
+- If a task appears to require accessing files or running commands outside the
+  workspace, stop and ask the user for clarification instead of proceeding.
